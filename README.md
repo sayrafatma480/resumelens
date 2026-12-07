@@ -1,36 +1,19 @@
-# ResumeLens — AI Resume Analyzer (Gemini API)
+ResumeLens – AI-Powered Resume Analyzer
 
-Upload a resume (PDF, image or text) + target role → match score, skill gaps, improvements, bullet rewrites, upskilling plan, interview questions, and a follow-up chat.
+ResumeLens is an AI-powered resume analysis platform designed to help users evaluate and improve their resumes. It analyzes resume content using AI and provides insights to help users better align their resumes with professional opportunities.
 
-## Folder structure
-```
-resumelens/
-├── frontend/            ← what the user sees (no secrets here)
-│   ├── index.html
-│   ├── style.css
-│   ├── app.js           ← calls our backend at /api/...
-│   └── demo-data.js     ← sample result for Demo mode
-├── backend/             ← talks to Gemini, holds the key
-│   ├── server.js        ← Node server (no npm install needed)
-│   ├── prompts.js       ← system prompt + JSON schema
-│   ├── .env             ← GEMINI_API_KEY (SECRET, git-ignored)
-│   ├── .env.example     ← template without the key
-│   └── package.json
-├── .gitignore           ← keeps .env out of GitHub
-└── README.md
-```
+🚀 Features
 
-## Run it
-1. Install Node.js 18+ (LTS) from nodejs.org.
-2. Open a terminal in the `backend` folder.
-3. `node server.js`
-4. Open http://localhost:3000
+- AI-Powered Analysis: Analyze resumes using Google's Gemini AI.
+- Resume Evaluation: Get AI-generated feedback on resume content.
+- Smart Suggestions: Identify areas that need improvement.
+- User-Friendly Interface: Simple and intuitive design.
+- Instant Feedback: Get resume analysis results quickly.
 
-## Why this is secure
-The browser never sees the API key. The frontend sends the resume to `/api/analyze` on our own server, which adds the key from `backend/.env` and calls Gemini. `.env` is in `.gitignore`, so it is never pushed to GitHub.
+👩‍💻Tech Stack
 
-## Gemini features used
-- Multimodal input: PDF/image resumes are sent to Gemini directly.
-- Structured output: strict JSON schema (`responseJsonSchema`).
-- System instruction with a weighted recruiter rubric.
-- Multi-turn chat with the resume kept in context.
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js
+- AI Integration: Google Gemini API
+- Deployment: Vercel
+- Version Control: Git & GitHub
