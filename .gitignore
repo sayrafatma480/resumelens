@@ -1,0 +1,7 @@
+# secrets
+.env
+backend/.env
+# dependencies / OS junk
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeLens — AI Resume Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🔍 ResumeLens</h1>
+  <p>Upload your resume, pick a role — Gemini reads it like a recruiter and tells you exactly what to fix.</p>
+  <span class="badge">Powered by Google Gemini · Multimodal PDF understanding · Structured JSON output</span>
+</div></header>
+
+<main>
+<section class="card" id="inputCard">
+  <div class="grid">
+    <div>
+      <label>1. Your resume</label>
+      <div class="drop" id="drop">
+        <div style="font-size:30px">📄</div>
+        <b>Drop PDF / image here or tap to upload</b><br>
+        <small>The PDF goes straight to Gemini — it reads layout, tables and formatting too</small>
+        <input type="file" id="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp" hidden>
+      </div>
+      <div id="filePill"></div>
+      <div class="or">— or paste text —</div>
+      <textarea id="resumeText" placeholder="Paste resume text here..."></textarea>
+      <button class="btn ghost" id="sampleBtn" type="button">✨ Load sample resume</button>
+    </div>
+    <div>
+      <label>2. Target job role</label>
+      <input id="role" placeholder="e.g. Data Analyst, Frontend Developer">
+      <label>Experience level</label>
+      <select id="level">
+        <option>Student / Intern</option><option selected>Entry level (0–2 yrs)</option>
+        <option>Mid level (3–5 yrs)</option><option>Senior (6+ yrs)</option>
+      </select>
+      <label>Job description <span style="font-weight:400;color:var(--muted)">(optional — makes the score sharper)</span></label>
+      <textarea id="jd" placeholder="Paste the job posting here..."></textarea>
+      <label>Model</label>
+      <select id="model">
+        <option value="gemini-3.8-flash" selected>gemini-3.8-flash (recommended)</option>
+        <option value="gemini-3.7-flash">gemini-3.7-flash</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (fastest)</option>
+        <option value="gemini-4-argon">gemini-4-argon</option>
+      </select>
+      <div class="hint" id="serverStatus">Checking server…</div>
+    </div>
+  </div>
+  <button class="btn primary" id="go">Analyze my resume →</button>
+  <button class="btn ghost" id="demoBtn" type="button" style="width:100%;margin-top:10px">👀 Demo mode — see a sample result (no API call)</button>
+  <div class="err" id="err"></div>
+</section>
+
+<div class="card loader" id="loader"><div class="spin"></div><div id="stepText">Reading your resume…</div></div>
+
+<div id="results">
+  <div class="card" id="demoBanner" style="display:none;background:#fef3c7;color:#92400e;font-weight:600;padding:14px 18px">
+    ⚠️ Demo mode: this is a pre-made sample result, not a live Gemini analysis.
+  </div>
+  <section class="card">
+    <div class="hero">
+      <div class="ring" id="ring"><div><b id="score">0</b><span>Match</span></div></div>
+      <div style="flex:1;min-width:240px">
+        <p class="verdict" id="verdict"></p>
+        <p class="summary" id="summary"></p>
+        <div class="row noprint" style="margin-top:12px">
+          <button class="btn ghost" onclick="window.print()">⬇ Download report (PDF)</button>
+          <button class="btn ghost" onclick="copyJSON()">{ } Copy raw JSON</button>
+          <button class="btn ghost" onclick="scrollTo({top:0,behavior:'smooth'})">↺ Try another role</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h2>📊 Score breakdown</h2><div id="breakdown"></div></section>
+    <section class="card">
+      <h2>✅ Skills you already have</h2><div class="chips" id="matched"></div>
+      <h2 style="margin-top:20px">🤖 ATS keywords missing</h2><div class="chips" id="keywords"></div>
+    </section>
+  </div>
+
+  <section class="card"><h2>🎯 Skill gaps</h2><div id="gaps"></div></section>
+  <section class="card"><h2>🛠 Top improvements</h2><div id="improvements"></div></section>
+  <section class="card"><h2>✍️ Bullet point rewrites</h2><div id="rewrites"></div></section>
+
+  <div class="grid">
+    <section class="card"><h2>🗓 30-day upskilling plan</h2><div class="plan" id="plan"></div></section>
+    <section class="card"><h2>🎤 Likely interview questions</h2><div id="questions"></div></section>
+  </div>
+
+  <section class="card" id="chatCard">
+    <h2>💬 Ask Gemini about your resume</h2>
+    <div id="chatLog"></div>
+    <div class="row">
+      <input id="chatIn" placeholder="e.g. Write me a 3-line professional summary" style="flex:1">
+      <button class="btn ghost" id="chatBtn">Send</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" onclick="quick('Write a strong 3-line professional summary for this role.')">Write my summary</button>
+      <button class="btn ghost" onclick="quick('Draft a short cover letter for this role using my resume.')">Cover letter</button>
+      <button class="btn ghost" onclick="quick('Suggest 2 portfolio projects that would close my biggest skill gaps.')">Project ideas</button>
+    </div>
+  </section>
+</div>
+</main>
+<footer>ResumeLens · built with the Gemini API · the API key stays on the server and never reaches the browser</footer>
+
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
